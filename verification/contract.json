@@ -1,0 +1,8 @@
+{
+  "scope": "Sitemaps 0.9 XML 站点地图渲染与校验：强制绝对 http/https URL、XML 实体转义、优先级 0..10 与条目上限。",
+  "domain": "合法绝对 URL、含 & 特殊字符转义、相对路径拒绝、优先级边界 0..11 与条数上限。",
+  "mutant": [
+    "priority < 0 || priority > 10",
+    "priority < 0 || priority > 11"
+  ]
+}
