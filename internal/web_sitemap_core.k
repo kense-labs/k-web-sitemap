@@ -1,4 +1,4 @@
-namespace core;
+namespace web_sitemap_core;
 import std;
 
 fn valid_url(u: const u8[:]) -> bool {

@@ -1,6 +1,6 @@
 namespace web_sitemap;
 import std;
-import .internal.core;
+import .internal.web_sitemap_core;
 
 struct SitemapResult {
     ok:        bool = false,
@@ -37,13 +37,13 @@ fn render_map(urls: const u8[:], priority: i64, max_urls: i64, xml_out: u8[>..]&
                 if count >= max_urls {
                     return SitemapResult { ok: false, rc: 4, .. };
                 }
-                if !core::valid_url(u) {
+                if !web_sitemap_core::valid_url(u) {
                     return SitemapResult { ok: false, rc: 2, .. };
                 }
                 tmp.append("<url><loc>");
-                core::append_xml_escaped(u, tmp);
+                web_sitemap_core::append_xml_escaped(u, tmp);
                 tmp.append("</loc><priority>");
-                core::append_priority(priority, tmp);
+                web_sitemap_core::append_priority(priority, tmp);
                 tmp.append("</priority></url>");
                 count += 1;
             }
