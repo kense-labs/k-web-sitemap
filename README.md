@@ -1,6 +1,6 @@
 # k-web-sitemap
 
-K0457 · 站点地图 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0457 · 站点地图 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Sitemaps 0.9 XML 站点地图渲染与校验：强制绝对 http/https URL、XML 实体转义、优先级 0..10 与条目上限。
 
@@ -11,7 +11,7 @@ Sitemaps 0.9 XML 站点地图渲染与校验：强制绝对 http/https URL、XML
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_sitemap;`：
 
 ```sh
-k add kense-labs/k-web-sitemap --version "^0.1.0"
+k add kense-labs/k-web-sitemap --version "^0.1.1"
 k lock
 k audit
 ```
