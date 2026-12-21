@@ -1,7 +1,7 @@
 namespace web_sitemap_core;
 import std;
 
-fn valid_url(u: const u8[:]) -> bool {
+inline fn valid_url(u: const u8[:]) -> bool {
     let ok_p = (u.len >= 9 && u[..8] == "https://") || (u.len >= 8 && u[..7] == "http://");
     if !ok_p { return false; }
     for i in u.len {
@@ -10,7 +10,7 @@ fn valid_url(u: const u8[:]) -> bool {
     return true;
 }
 
-fn append_xml_escaped(s: const u8[:], out: u8[>..]&) {
+inline fn append_xml_escaped(s: const u8[:], out: u8[>..]&) {
     for i in s.len {
         let c = s[i];
         if c == 38 { out.append("&amp;"); }
@@ -22,7 +22,7 @@ fn append_xml_escaped(s: const u8[:], out: u8[>..]&) {
     }
 }
 
-fn append_priority(p: i64, out: u8[>..]&) {
+inline fn append_priority(p: i64, out: u8[>..]&) {
     if p == 10 {
         out.append("1.0");
     } else {

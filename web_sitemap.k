@@ -9,7 +9,7 @@ struct SitemapResult {
     xml_bytes: i64  = 0,
 }
 
-fn sitemap_diagnostic(rc: i64) -> const u8[:] {
+inline fn sitemap_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_url_list"; }
     if rc == 2 { return "invalid_sitemap_url"; }
@@ -19,7 +19,7 @@ fn sitemap_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // urls separated by '\n'; priority is 0..10 representing 0.0..1.0
-fn render_map(urls: const u8[:], priority: i64, max_urls: i64, xml_out: u8[>..]&) -> SitemapResult {
+inline fn render_map(urls: const u8[:], priority: i64, max_urls: i64, xml_out: u8[>..]&) -> SitemapResult {
     if urls.len == 0 || max_urls < 1 {
         return SitemapResult { ok: false, rc: 1, .. };
     }
